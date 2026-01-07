@@ -1,0 +1,21 @@
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8082:80/tcp"    # Web UI on 8082 (avoiding conflicts with Ente/Nextcloud)
+    environment:
+      TZ: 'Australia/Sydney'
+      WEBPASSWORD: 'your-secure-password'
+      DNSMASQ_LISTENING: 'all'
+      FTLCONF_LOCAL_IPV4: '192.168.0.14'
+    volumes:
+      - pihole_data:/etc/pihole
+      - dnsmasq_data:/etc/dnsmasq.d
+    restart: unless-stopped
+
+volumes:
+  pihole_data:
+  dnsmasq_data:
